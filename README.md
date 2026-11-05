@@ -80,20 +80,32 @@ The exported workflow does not require a `STATUS` column.
 
 ```text
 STUDYFLOW-AUTOMATION-V1/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── workflows/
-│   └── studyflow-ai-workflow-sanitized.json
+│
+├── IMG/
+│   ├── BOT INTERFACE/
+│   │   ├── Add task.png
+│   │   ├── Deadline filter.png
+│   │   ├── Drop function.png
+│   │   ├── Greeting menu.png
+│   │   └── Task Deletion.png
+│   │
+│   └── n8n workflow/
+│       └── STUDY FLOW WORKFLOW.png
+│
 ├── docs/
 │   ├── architecture.md
 │   ├── features.md
 │   ├── setup-guide.md
 │   └── testing.md
-├── assets/
-│   └── screenshots/
-└── examples/
-    └── sample-tasks.csv
+│
+├── examples/
+│   └── sample-tasks.csv
+│
+├── workflows/
+│   └── studyflow-ai-workflow-sanitized.json
+│
+├── LICENSE
+└── README.md
 ```
 
 ## Setup
