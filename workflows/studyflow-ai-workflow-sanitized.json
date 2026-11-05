@@ -1,0 +1,1649 @@
+{
+  "name": "StudyFlow AI - Task Management",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "b94eb7a4-e88d-4bbe-bab0-5ed4c2fab4b7",
+      "name": "Telegram Trigger1",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1152,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.reply_to_message?.text ?? \"\" }}",
+                    "rightValue": "Which task number do you want to remove?",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "94c09e3e-1a88-4300-9c3a-2d13788eafc0"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text.toLowerCase().trim()}}",
+                    "rightValue": "hi",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5523d255-f048-4f21-9634-47171a28f259"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "9d5e13db-a99f-4541-a91b-6ac2554740f2",
+                    "leftValue": "={{ $json.message.text .toLowerCase().trim()}}",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "ed53bf73-6275-4a48-bdc7-3d35b461f273",
+                    "leftValue": "={{ $('Telegram Trigger1').item.json.message.text }}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "50344196-b92e-4a84-9fc9-cfae9741e9ba",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.reply_to_message?.text ?? \"\" }}",
+                    "rightValue": "Task Number, Task Name, Deadline",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ String($json.message.text ?? \"\").trim() }}",
+                    "rightValue": "4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ String($json.message.text ?? \"\").trim().toLowerCase() }}",
+                    "rightValue": "end",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ String($json.message.text ?? \"\").trim() }}",
+                    "rightValue": "5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.reply_to_message?.text ?? \"\" }}",
+                    "rightValue": "TASK DEADLINE FILTER",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "45112588-9e33-4051-b201-056fff6738de",
+      "name": "Switch2",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -928,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "options": {}
+      },
+      "id": "4ae2e958-419f-4f8a-b0a2-a3d24eb7ec4c",
+      "name": "Get Tasks For Delete",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        -224
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const wanted = String($('Telegram Trigger1').first().json.message.text ?? '').trim();\nconst rows = $input.all()\n  .map(item => item.json)\n  .filter(row => Object.keys(row).length > 0);\n\nconst match = rows.find(row => String(row.NO ?? '').trim() === wanted);\n\nreturn [{ json: { found: !!match, row_number: match ? match.row_number : null, task: match ? match.TASK : null } }];"
+      },
+      "id": "45757964-79b3-4e40-85a2-1ca78bf6aa57",
+      "name": "Find Task By Number",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.found }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "50c18008-1c68-4399-ae4c-f05df8ac6834",
+      "name": "Task Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1424,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "startIndex": "={{ $json.row_number }}"
+      },
+      "id": "0dff3c3f-6b35-4e9b-bcc1-52a227495581",
+      "name": "Delete Task Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1648,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "✅ Task successfully deleted!",
+        "additionalFields": {}
+      },
+      "id": "73440ae0-6872-4a92-9082-a9284c7d5110",
+      "name": "Send Delete Success",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1872,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "❌ Task number not found.",
+        "additionalFields": {}
+      },
+      "id": "87eae99f-9b74-4218-92d6-981dd31ad91d",
+      "name": "Send Task Not Found",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1648,
+        -128
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "Hi sir !\nWhat would you like to perform sir :\n\n1) Display incomplete tasks\n2) Add task \n3) Delete task\n4) Drop all tasks\n5) Deadline Search",
+        "additionalFields": {}
+      },
+      "id": "c582b030-c4bd-46a3-8af4-ef764836d69c",
+      "name": "Send a text message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Po4dbegolOJn1YneRQkBG-2sgTSfc4sEtA2GuCCou7M/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "a1ab5b0d-560f-4553-8a52-6b6294ac6422",
+      "name": "Get row(s) in sheet1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        160
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.TASK }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    },
+                    "id": "f7afc09b-83ab-4641-ae5b-494723157619"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "6e4be71b-cb83-410a-8f47-82219fcc14c8",
+                    "leftValue": "={{ $json.TASK}}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notExists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a40600e7-fbae-4cbd-9540-672f9af7794b",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all()\n  .map(item => item.json)\n  .filter(row => row.TASK || row.DEADLINE);\n\nconst text = rows.length\n  ? `THE TASKS PRESENT IN YOUR LIST ARE:\\n\\n${\n      rows.map((row, i) =>\n        `${row.NO ?? i + 1} - ${row.TASK ?? ''} - ${row.DEADLINE ?? ''}`\n      ).join('\\n')\n    }`\n  : 'There are no tasks in your list.';\n\nreturn [{ json: { text } }];"
+      },
+      "id": "edbf8ec6-2b65-4a91-a315-f8f0a8403e5c",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{$json.text}}",
+        "additionalFields": {}
+      },
+      "id": "41320a07-6c92-4dcf-abaa-825dd1edf00d",
+      "name": "Send a text message1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1648,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "⚠️ NO TASKS FOUND!\n\nYour task list is currently empty. Please add a task first.",
+        "additionalFields": {}
+      },
+      "id": "990a67ed-bc3a-4ae8-9ef7-50b8d22f97a8",
+      "name": "Send a text message4",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1424,
+        256
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "📝 ADD NEW TASK\n\nPlease send the task details in this format:\n\nTask Number, Task Name, Deadline\n\nExample:\n3, DSA Assignment, 13/11/2026",
+        "replyMarkup": "forceReply",
+        "forceReply": {
+          "force_reply": true
+        },
+        "additionalFields": {}
+      },
+      "id": "d8870029-c837-497b-b373-a6699f372b1b",
+      "name": "Send a text message2",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Po4dbegolOJn1YneRQkBG-2sgTSfc4sEtA2GuCCou7M/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "52ea262b-c6b0-4156-9a3f-7dd65e66b07e",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all()\n  .map(item => item.json)\n  .filter(row => String(row.TASK ?? '').trim() !== '');\n\nconst text = rows.length\n  ? `Which task number do you want to remove?\\n\\n${\n      rows.map(row =>\n        `${row.NO} - ${row.TASK}`\n      ).join('\\n')\n    }`\n  : 'There are no incomplete tasks to remove.';\n\nreturn [{ json: { text } }];"
+      },
+      "id": "7f411f56-5562-4753-bbd3-30762cd22e16",
+      "name": "Code in JavaScript1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{$json.text}}",
+        "replyMarkup": "forceReply",
+        "forceReply": {
+          "force_reply": true
+        },
+        "additionalFields": {}
+      },
+      "id": "49db1983-ca01-4535-9195-a56a75bbb072",
+      "name": "Send a text message3",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1424,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const msg = $json.message || {};\nconst raw = String(msg.text ?? '').trim();\nconst parts = raw.split(',').map(p => p.trim());\nlet no = '', task = '', deadline = '', formatOk = false, dateOk = false;\nif (parts.length >= 3) {\n  no = parts[0];\n  deadline = parts[parts.length - 1];\n  task = parts.slice(1, -1).join(', ').trim();\n  formatOk = no !== '' && task !== '' && deadline !== '';\n  const m = deadline.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);\n  if (m) {\n    const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);\n    const dt = new Date(y, mo - 1, d);\n    dateOk = dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;\n  }\n}\nconst valid = formatOk && dateOk;\nreturn { json: { valid, formatOk, dateOk, NO: no, TASK: task, DEADLINE: deadline, chatId: msg.chat ? msg.chat.id : null } };"
+      },
+      "id": "62a87972-04fd-4023-b28d-44c010ff3536",
+      "name": "Parse Task Details",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.formatOk }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c3ff62da-4fe8-452a-bc9f-e0ce5bd6033d",
+      "name": "Task Format Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.dateOk }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6779aca3-c414-44b1-a53e-86d50d8be6a8",
+      "name": "Deadline Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        1072
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "options": {}
+      },
+      "id": "cddabdef-0803-45b8-9a44-7a6b3ceb183f",
+      "name": "Get Existing Tasks",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        752,
+        976
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Parse Task Details').first().json;\nconst norm = v => { const s = String(v ?? '').trim(); return /^\\d+$/.test(s) ? String(Number(s)) : s.toLowerCase(); };\nconst wanted = norm(p.NO);\nconst rows = $input.all()\n  .map(item => item.json)\n  .filter(row => row && String(row.NO ?? '').trim() !== '');\nconst duplicate = rows.some(row => norm(row.NO) === wanted);\nreturn [{ json: { duplicate, NO: p.NO, TASK: p.TASK, DEADLINE: p.DEADLINE }, pairedItem: { item: 0 } }];"
+      },
+      "id": "9f976c11-ec79-435f-acb1-bbf3df476507",
+      "name": "Check Duplicate Number",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        976,
+        976
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.duplicate }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b18b74ec-0918-4fc8-bbee-689bda251ddf",
+      "name": "Is Duplicate?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        976
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=⚠️ DUPLICATE TASK NUMBER!\n\nTask number {{ $json.NO }} already exists. Please use a different task number.",
+        "additionalFields": {}
+      },
+      "id": "ff5afc06-96f1-44fd-9787-827b87d67d54",
+      "name": "Send Duplicate Number",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1424,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NO": "={{ $json.NO }}",
+            "TASK": "={{ $json.TASK }}",
+            "DEADLINE": "={{ $json.DEADLINE }}"
+          },
+          "schema": [
+            {
+              "id": "NO",
+              "displayName": "NO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TASK",
+              "displayName": "TASK",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DEADLINE",
+              "displayName": "DEADLINE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "38009f5c-8636-435e-bf86-69eeff89a254",
+      "name": "Append Task Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1424,
+        1072
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=✅ TASK ADDED SUCCESSFULLY!\n\nTask No: {{ $('Parse Task Details').item.json.NO }}\nTask: {{ $('Parse Task Details').item.json.TASK }}\nDeadline: {{ $('Parse Task Details').item.json.DEADLINE }}",
+        "additionalFields": {}
+      },
+      "id": "763a9309-7733-41d1-84cc-8370b6eb9083",
+      "name": "Send Task Added",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1648,
+        1072
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "⚠️ INVALID DEADLINE!\n\nPlease enter a valid date in DD/MM/YYYY format.\n\nExample: 15/11/2026",
+        "additionalFields": {}
+      },
+      "id": "fcd366cd-6980-4f0a-8dc3-fe310582e5b5",
+      "name": "Send Invalid Deadline",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        752,
+        1168
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "❌ Invalid format. Please send the details again.\n\nTask Number, Task Name, Deadline\n\nDeadline must be DD/MM/YYYY.\nExample:\n3, DSA Assignment, 13/11/2026",
+        "replyMarkup": "forceReply",
+        "forceReply": {
+          "force_reply": true
+        },
+        "additionalFields": {}
+      },
+      "id": "9b16f8b0-ec6c-4dd5-9eac-996d432076df",
+      "name": "Send Invalid Task Format",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        1264
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "options": {}
+      },
+      "id": "26d8ab53-bef2-4c98-af0b-a03c29a473d2",
+      "name": "Get All Tasks",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        1792
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $input.all().filter(i => i.json && (i.json.NO || i.json.TASK || i.json.DEADLINE)).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c82f76d8-06c0-4af9-b004-2da433e7182d",
+      "name": "Has Tasks?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        1792
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "keepFirstRow": true
+      },
+      "id": "3d09feee-bd98-4735-bc62-f2d7cbf0ae1f",
+      "name": "Clear All Tasks",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "🗑️ ALL TASKS DELETED!\n\nYour task list has been cleared successfully.",
+        "additionalFields": {}
+      },
+      "id": "2734edf4-f758-44cd-80a8-82b6475c1f45",
+      "name": "Send All Tasks Deleted",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        752,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "Your task list is already empty.",
+        "additionalFields": {}
+      },
+      "id": "9c4ec48b-daa8-42c6-a04a-11ad9e4e937a",
+      "name": "Send List Already Empty",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        1888
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "👋 Thank you for using STUDYFLOW AI!\n\nGoodbye! Have a nice day. 😊",
+        "additionalFields": {}
+      },
+      "id": "2949433c-2611-4fd2-8a78-87e41f61347d",
+      "name": "Send Goodbye",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        2160
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "📅 TASK DEADLINE FILTER\n\nEnter a date in DD/MM/YYYY format.\n\nI will show you all tasks that must be completed on or before that date.",
+        "replyMarkup": "forceReply",
+        "forceReply": {
+          "force_reply": true
+        },
+        "additionalFields": {}
+      },
+      "id": "2c250c4f-7e1e-43ba-bd8a-c2f5600483e4",
+      "name": "Send Date Filter Prompt",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        2384
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = String(($json.message || {}).text ?? '').trim();\nconst m = raw.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);\nlet valid = false;\nif (m) {\n  const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);\n  const dt = new Date(y, mo - 1, d);\n  valid = dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;\n}\nreturn { json: { valid, filterDate: raw } };"
+      },
+      "id": "9c411ea7-0f88-4daf-82a2-d058d5271ac3",
+      "name": "Parse Filter Date",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        2768
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4d4309ba-5291-4cac-9301-a35bd301cb67",
+      "name": "Filter Date Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        2768
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "options": {}
+      },
+      "id": "dbe1e481-a093-40dc-b964-d4e471757feb",
+      "name": "Get Tasks For Filter",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        576,
+        2672
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const f = String($('Parse Filter Date').first().json.filterDate ?? '').trim();\nconst toTime = v => {\n  const m = String(v ?? '').trim().match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})$/);\n  if (!m) return null;\n  const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);\n  const dt = new Date(y, mo - 1, d);\n  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;\n  return dt.getTime();\n};\nconst limit = toTime(f);\nconst rows = $input.all()\n  .map(item => item.json)\n  .filter(row => row && (row.TASK || row.DEADLINE));\nconst due = rows\n  .map(row => ({ row, t: toTime(row.DEADLINE) }))\n  .filter(x => x.t !== null && limit !== null && x.t <= limit)\n  .sort((a, b) => a.t - b.t || (Number(a.row.NO) || 0) - (Number(b.row.NO) || 0));\nconst NL = String.fromCharCode(10);\nconst text = due.length\n  ? '📋 TASKS DUE ON OR BEFORE ' + f + NL + NL + due.map(x => (x.row.NO ?? '') + ' - ' + (x.row.TASK ?? '') + ' - ' + (x.row.DEADLINE ?? '')).join(NL)\n  : '✅ NO PENDING TASKS BEFORE THIS DATE!' + NL + NL + 'There are no tasks due on or before ' + f + '.';\nreturn [{ json: { text }, pairedItem: { item: 0 } }];"
+      },
+      "id": "722b5e84-f733-4ba5-ab1d-0d41e52f77e0",
+      "name": "Build Due Tasks Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "62c21daf-36f1-40d0-b33f-738943f6db6d",
+      "name": "Send Due Tasks",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "⚠️ INVALID DEADLINE!\n\nPlease enter a valid date in DD/MM/YYYY format.\n\nExample: 15/11/2026",
+        "additionalFields": {}
+      },
+      "id": "1d59858d-bee8-494a-8411-e817a494cd35",
+      "name": "Send Invalid Filter Date",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        2864
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "22524bf3-e7df-489c-b92c-e3402026a4cd",
+      "name": "Daily 8 AM Reminder",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1120,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "TASKS"
+        },
+        "options": {}
+      },
+      "id": "60f7144a-c062-4493-bfba-f9bea564613d",
+      "name": "Get Pending Tasks",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        -400
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const LF = String.fromCharCode(10);\nconst rows = $input.all()\n  .map(item => item.json)\n  .filter(row => String(row.TASK ?? '').trim() !== '');\n\nlet text;\nif (rows.length === 0) {\n  text = '🎉 YOU HAVE NO PENDING TASKS!' + LF + LF + 'Enjoy your free time!';\n} else {\n  const lines = rows.map((row, i) => {\n    const no = String(row.NO ?? '').trim() || String(i + 1);\n    return no + '. Task: ' + String(row.TASK).trim() + LF + '   Deadline: ' + String(row.DEADLINE ?? '').trim();\n  });\n  text = '🌅 GOOD MORNING! STUDYFLOW AI' + LF + LF\n    + 'Here are your pending tasks for today:' + LF + LF\n    + lines.join(LF + LF) + LF + LF\n    + 'Stay focused and complete your tasks! 💪';\n}\n\nreturn [{ json: { text } }];"
+      },
+      "id": "1079000f-02f9-42bf-992b-da4aa11a2c24",
+      "name": "Build Daily Reminder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "a0da0f9a-da96-47bc-a5c0-111389d0099b",
+      "name": "Send Daily Reminder",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        -400
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Get Tasks For Delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Task Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get All Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Goodbye",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Date Filter Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Filter Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Tasks For Delete": {
+      "main": [
+        [
+          {
+            "node": "Find Task By Number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Task By Number": {
+      "main": [
+        [
+          {
+            "node": "Task Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task Found?": {
+      "main": [
+        [
+          {
+            "node": "Delete Task Row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Task Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Task Row": {
+      "main": [
+        [
+          {
+            "node": "Send Delete Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Task Details": {
+      "main": [
+        [
+          {
+            "node": "Task Format Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task Format Valid?": {
+      "main": [
+        [
+          {
+            "node": "Deadline Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Invalid Task Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deadline Valid?": {
+      "main": [
+        [
+          {
+            "node": "Get Existing Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Invalid Deadline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Tasks": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate Number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Duplicate Number": {
+      "main": [
+        [
+          {
+            "node": "Is Duplicate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Duplicate?": {
+      "main": [
+        [
+          {
+            "node": "Send Duplicate Number",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append Task Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Task Row": {
+      "main": [
+        [
+          {
+            "node": "Send Task Added",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Tasks": {
+      "main": [
+        [
+          {
+            "node": "Has Tasks?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Tasks?": {
+      "main": [
+        [
+          {
+            "node": "Clear All Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send List Already Empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear All Tasks": {
+      "main": [
+        [
+          {
+            "node": "Send All Tasks Deleted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Filter Date": {
+      "main": [
+        [
+          {
+            "node": "Filter Date Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Date Valid?": {
+      "main": [
+        [
+          {
+            "node": "Get Tasks For Filter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Invalid Filter Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Tasks For Filter": {
+      "main": [
+        [
+          {
+            "node": "Build Due Tasks Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Due Tasks Report": {
+      "main": [
+        [
+          {
+            "node": "Send Due Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 8 AM Reminder": {
+      "main": [
+        [
+          {
+            "node": "Get Pending Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Pending Tasks": {
+      "main": [
+        [
+          {
+            "node": "Build Daily Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Daily Reminder": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "Asia/Kolkata"
+  },
+  "meta": {}
+}
